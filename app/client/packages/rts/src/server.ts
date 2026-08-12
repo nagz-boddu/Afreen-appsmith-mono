@@ -10,6 +10,7 @@ import { initializeSockets } from "./sockets";
 // routes
 import ast_routes from "./routes/ast_routes";
 import health_check_routes from "./routes/health_check_routes";
+import coverageRouter from './routes/coverage/coverage.routes';
 
 const RTS_BASE_PATH = "/rts";
 export const RTS_BASE_API_PATH = "/rts-api/v1";
@@ -29,6 +30,7 @@ const APPSMITH_RTS_PORT = process.env.APPSMITH_RTS_PORT || 8091;
 
 //Disable x-powered-by header to prevent information disclosure
 const app = express();
+app.use('/coverage', coverageRouter);
 app.disable("x-powered-by");
 const server = new http.Server(app);
 const io = new Server(server, {
